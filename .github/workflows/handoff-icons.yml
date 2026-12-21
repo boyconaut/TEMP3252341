@@ -10,6 +10,8 @@ permissions:
 jobs:
   transfer:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
       - name: Checkout main branch
         uses: actions/checkout@v4
@@ -27,3 +29,4 @@ jobs:
           path: win98-icons.zip
           if-no-files-found: error
           retention-days: 7
+
