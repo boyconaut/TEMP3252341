@@ -1,0 +1,21 @@
+name: Transfer Windows 98 Icons
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload icon archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: win98-icons-transfer
+          path: win98-icons.zip
+          if-no-files-found: error
+          retention-days: 7
